@@ -1,0 +1,7 @@
+[2025-09-27 13:43:02,565] 32 root - INFO - Object loaded successfully from artifacts/data_transformation/preprocessor.pkl
+[2025-09-27 13:43:02,567] 32 root - INFO - Object loaded successfully from artifacts/model_trainer/naivebayes.pkl
+[2025-09-27 13:43:02,567] 17 root - INFO - Prediction Pipeline-> Preprocessor and Model loaded successfully for prediction pipeline
+[2025-09-27 13:43:24,242] 36 root - INFO - Received message for prediction: FREE FREE FREE 1000$ Click below
+[2025-09-27 13:43:24,242] 32 root - INFO - Prediction Pipeline-> Features has been transformed
+[2025-09-27 13:43:25,805] 35 root - INFO - Prediction Pipeline-> Prediction has been made [1]
+[2025-09-27 13:43:25,805] 40 root - INFO - Prediction result: Spam

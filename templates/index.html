@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Classifier</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Spam Classifier</h1>
+            <p>Enter your message below to check if it is Spam or Ham.</p>
+            
+            <form id="spam-form">
+                <textarea id="message" placeholder="Type your message..." rows="5"></textarea>
+                <button type="submit">Predict</button>
+            </form>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('spam-form');
+        const resultDiv = document.getElementById('result');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const message = document.getElementById('message').value.trim();
+
+            if(message === "") {
+                resultDiv.textContent = "Please enter a message.";
+                resultDiv.className = "error";
+                return;
+            }
+
+            try {
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    // Extract readable validation messages
+                    let errorMessage = "Prediction failed. Please try again.";
+
+                    if (data.detail) {
+                        if (Array.isArray(data.detail)) {
+                            errorMessage = data.detail.map(err => err.msg).join(", ");
+                        } else if (typeof data.detail === "string") {
+                            errorMessage = data.detail;
+                        }
+                    }
+
+                    resultDiv.textContent = errorMessage;
+                    resultDiv.className = "error";
+                    return;
+                }
+
+                // Prediction success
+                resultDiv.textContent = `Prediction: ${data.prediction}`;
+                resultDiv.className = "success";
+
+            } catch (error) {
+                console.error("Error:", error);
+                resultDiv.textContent = "Prediction failed. Please try again.";
+                resultDiv.className = "error";
+            }
+        });
+    </script>
+</body>
+</html>

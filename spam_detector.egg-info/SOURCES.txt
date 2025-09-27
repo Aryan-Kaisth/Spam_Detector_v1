@@ -1,0 +1,14 @@
+README.md
+setup.py
+app/__init__.py
+app/main.py
+app/schemas.py
+spam_detector.egg-info/PKG-INFO
+spam_detector.egg-info/SOURCES.txt
+spam_detector.egg-info/dependency_links.txt
+spam_detector.egg-info/requires.txt
+spam_detector.egg-info/top_level.txt
+src/__init__.py
+src/exception.py
+src/logger.py
+src/utils.py

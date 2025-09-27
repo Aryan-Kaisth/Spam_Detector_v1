@@ -1,0 +1,11 @@
+[2025-09-27 13:22:44,274] 32 root - INFO - Object loaded successfully from artifacts/data_transformation/preprocessor.pkl
+[2025-09-27 13:22:44,278] 32 root - INFO - Object loaded successfully from artifacts/model_trainer/naivebayes.pkl
+[2025-09-27 13:22:44,279] 17 root - INFO - Prediction Pipeline-> Preprocessor and Model loaded successfully for prediction pipeline
+[2025-09-27 13:23:26,624] 36 root - INFO - Received message for prediction: URGENT! Your account has been compromised. Call 09012345678 immediately.
+[2025-09-27 13:23:26,624] 32 root - INFO - Prediction Pipeline-> Features has been transformed
+[2025-09-27 13:23:28,170] 35 root - INFO - Prediction Pipeline-> Prediction has been made [0]
+[2025-09-27 13:23:28,170] 40 root - INFO - Prediction result: Ham
+[2025-09-27 13:23:45,674] 36 root - INFO - Received message for prediction: You have been selected for a free cruise. Reply YES to claim your ticket.
+[2025-09-27 13:23:45,674] 32 root - INFO - Prediction Pipeline-> Features has been transformed
+[2025-09-27 13:23:45,675] 35 root - INFO - Prediction Pipeline-> Prediction has been made [1]
+[2025-09-27 13:23:45,675] 40 root - INFO - Prediction result: Spam
